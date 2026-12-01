@@ -79,3 +79,13 @@ db.sqlite3
 
 # Local AI outputs (never commit — can exceed GitHub 100MB limit)
 generated/
+
+# Cleanup: secrets, caches and OS/editor junk (added before push)
+.env
+*.json.key
+advpost-video-*.json
+__pycache__/
+*.pyc
+._*
+.DS_Store
+*.code-workspace

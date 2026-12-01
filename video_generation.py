@@ -1466,7 +1466,7 @@ class VideoStatusResponse(BaseModel):
 async def api_generate_video(
     ad_text: str = Form(..., description="Full ad brief from the mobile app"),
     user_id: str = Form(..., description="Logged-in AdvPost user id"),
-    language: str = Form("Marathi"),
+    language: str = Form("English"),
     duration_seconds: int = Form(8),
     camera_motion: str = Form("Zoom (In)"),
     starting_image_type: str = Form("Scene"),
@@ -1479,7 +1479,7 @@ async def api_generate_video(
     multipart/form-data:
       - ad_text (required): full brief from MediaGenerationService / buildAdText()
       - user_id (required): AdvPost user id
-      - language: Indian language name or English (default Marathi)
+      - language: language name, English by default
       - duration_seconds: 8 | 16 | 30 (default 8)
       - camera_motion: e.g. Zoom (In)
       - starting_image_type: Scene | Logo | Product (default Scene)

@@ -470,10 +470,9 @@ async def api_generate_image(
     size: str = Form("1024x1024"),
     quality: str = Form("low"),
     language: str = Form(
-        "Marathi",
+        "English",
         description=(
-            "Language for all on-image text (any language name, e.g. English, "
-            "Hindi, Marathi, Tamil, Spanish). Default: Marathi"
+            "Language for all on-image text (currently English only). Default: English"
         ),
     ),
     color_palette: str = Form(
@@ -518,7 +517,7 @@ async def api_generate_image(
       - user_id (required): logged-in AdvPost user id
       - size: one of 1024x1024, 1536x1024, 1024x1536, auto (default 1024x1024)
       - quality: one of low, medium, high, auto (default low — fastest)
-      - language: any language name for on-image text (default Marathi)
+      - language: language name for on-image text (default English)
       - color_palette: OPTIONAL comma-separated hex colors for the poster
       - logo_image: OPTIONAL business logo file (JPG/PNG/WebP ≤ 5 MB)
       - product_images: OPTIONAL product photos (repeat field, up to 4)
