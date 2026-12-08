@@ -10,6 +10,7 @@ Configuration (all optional, set in .env):
   WATERMARK_WIDTH_PCT     badge width as % of image width (default 10, allowed 3-30)
   WATERMARK_MARGIN_PCT    gap from the edges as % of image width (default 3)
   WATERMARK_OPACITY       0.15-1.0 multiplier for the badge (default 0.55, a faint mark)
+  WATERMARK_BLUR_PX       0-10 Gaussian blur radius for the badge (default 2, soft mark)
   WATERMARK_LOGO_PATH     override the badge image
 
 Applying a watermark never fails a generation: on any error it is logged and the
@@ -20,7 +21,7 @@ import logging
 import os
 import threading
 
-from PIL import Image
+from PIL import Image, ImageFilter
 
 logger = logging.getLogger(__name__)
 
@@ -70,6 +71,7 @@ def apply_watermark(image_path: str) -> bool:
         width_pct = _env_float("WATERMARK_WIDTH_PCT", 10.0, 3.0, 30.0)
         margin_pct = _env_float("WATERMARK_MARGIN_PCT", 3.0, 0.0, 15.0)
         opacity = _env_float("WATERMARK_OPACITY", 0.55, 0.15, 1.0)
+        blur_px = _env_float("WATERMARK_BLUR_PX", 2.0, 0.0, 10.0)
 
         with Image.open(image_path) as src:
             had_alpha = "A" in src.getbands()
@@ -78,6 +80,8 @@ def apply_watermark(image_path: str) -> bool:
         badge_w = max(_MIN_BADGE_PX, int(base.width * width_pct / 100))
         badge_h = max(1, round(logo.height * badge_w / logo.width))
         badge = logo.resize((badge_w, badge_h), Image.LANCZOS)
+        if blur_px > 0:
+            badge = badge.filter(ImageFilter.GaussianBlur(blur_px))
         if opacity < 1.0:
             alpha = badge.getchannel("A").point(lambda a: int(a * opacity))
             badge.putalpha(alpha)
